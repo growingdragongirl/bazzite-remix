@@ -29,4 +29,4 @@ cp -avf "/ctx/system_files"/. /
 wget https://github.com/token2/token2-fido-bridge/releases/download/v0.1.4/token2-fido-bridge-0.1.4-1.fc44.x86_64.rpm
 dnf5 -y install ./token2-fido-bridge-0.1.4-1.fc44.x86_64.rpm
 
-dnf5 -y remove broadcom-wl kmod-nct6687d kmod-openrazer kmod-v4l2loopback kmod-wl kmod-xone kmod-zenergy nct6687d openrazer v4l2loopback xone-kmod-common zenergy zenergy-akmod-modules ayaneo-platform gcadapter_oc hid-fanatecff hid-fanatecff-akmod-modules hid-hori hid-hori-akmod-modules hid-tmff2 hid-tmff2-akmod-modules kmod-ayaneo-platform kmod-evdi kmod-gcadapter_oc kmod-hid-fanatecff kmod-hid-hori kmod-hid-tmff2 kmod-kvmfr kmod-logitech-trueforce kmod-new-lg4ff kmod-ryzen_smu kmod-sc0710 kmod-system76-driver kmod-system76-io kmod-t150-driver kmod-vhba kvmfr libevdi logitech-trueforce new-lg4ff new-lg4ff-akmod-modules ryzen_smu ryzen_smu-akmod-modules sc0710 system76-driver system76-io t150-driver vhba
+dnf5 -y remove *kvmfr* *openrazer* *v4l2loopback* *xone* *zenergy* *nct6687d* *wl*
