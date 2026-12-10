@@ -34,3 +34,10 @@ dnf5 -y remove broadcom-wl kmod-nct6687d kmod-openrazer kmod-v4l2loopback kmod-w
 dnf5 -y remove ayaneo-platform gcadapter_oc hid-fanatecff hid-fanatecff-akmod-modules hid-hori hid-hori-akmod-modules hid-tmff2 hid-tmff2-akmod-modules kmod-ayaneo-platform kmod-evdi kmod-gcadapter_oc kmod-hid-fanatecff kmod-hid-hori kmod-hid-tmff2 kmod-kvmfr kmod-logitech-trueforce kmod-new-lg4ff kmod-ryzen_smu kmod-sc0710 kmod-system76-driver kmod-system76-io kmod-t150-driver kmod-vhba kvmfr libevdi logitech-trueforce new-lg4ff new-lg4ff-akmod-modules ryzen_smu ryzen_smu-akmod-modules sc0710 system76-driver system76-io t150-driver vhba
 
 rm -rf /lib/modules/7.3.6-ogc4.1.fc45.x86_64/extra
+
+KERNEL_VERSION="$(rpm -q --queryformat='%{VERSION}-%{RELEASE}.%{ARCH}' kernel-core)"
+export DRACUT_NO_XATTR=1
+dracut --no-hostonly --kver "$KERNEL_VERSION" --reproducible --add ostree \
+    -f "/usr/lib/modules/$KERNEL_VERSION/initramfs.img"
+chmod 0600 "/usr/lib/modules/$KERNEL_VERSION/initramfs.img"
+
